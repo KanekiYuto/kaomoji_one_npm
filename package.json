@@ -1,0 +1,36 @@
+﻿{
+    "name":  "sprunki1996",
+    "version":  "0.1.0",
+    "description":  "A minimal TypeScript package scaffold.",
+    "type":  "module",
+    "main":  "./dist/cjs/index.cjs",
+    "module":  "./dist/esm/index.js",
+    "types":  "./dist/esm/index.d.ts",
+    "exports":  {
+                    ".":  {
+                              "types":  "./dist/esm/index.d.ts",
+                              "import":  "./dist/esm/index.js",
+                              "require":  "./dist/cjs/index.cjs"
+                          }
+                },
+    "files":  [
+                  "dist",
+                  "README.md",
+                  "LICENSE"
+              ],
+    "scripts":  {
+                    "build":  "npm run build:esm \u0026\u0026 npm run build:cjs",
+                    "build:esm":  "tsc -p tsconfig.esm.json",
+                    "build:cjs":  "tsc -p tsconfig.cjs.json \u0026\u0026 node scripts/rename-cjs.cjs",
+                    "prepublishOnly":  "npm run build",
+                    "test":  "node -e \"console.log(\u0027ok\u0027)\""
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "MIT",
+    "devDependencies":  {
+                            "typescript":  "^5.0.0"
+                        }
+}
